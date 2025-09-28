@@ -13,40 +13,12 @@ export default function App() {
     Keyboard.dismiss();
   };
 
-  const removerItem = (id, titulo) => {
-    if (Platform.OS === 'web') {
-      if (window.confirm(`Deseja remover: "${titulo}"?`)) {
-        setItens(itens.filter((t) => t.id !== id));
-      }
-    } else {
-      Alert.alert(
-        'Remover item',
-        `Deseja excluir: "${titulo}"?`,
-        [
-          { text: 'Cancelar', style: 'cancel' },
-          {
-            text: 'Excluir',
-            onPress: () => setItens(itens.filter((t) => t.id !== id)),
-            style: 'destructive',
-          },
-        ],
-        { cancelable: true }
-      );
-    }
-  };
-
   const renderItem = ({ item }) => (
     <View style={estilos.itemBox}>
       <View style={estilos.itemConteudo}>
         <MaterialIcons name="check-circle" size={22} color="#22C55E" style={{ marginRight: 10 }} />
         <Text style={estilos.itemTexto}>{item.titulo}</Text>
       </View>
-      <TouchableOpacity
-        style={estilos.botaoExcluir}
-        onPress={() => removerItem(item.id, item.titulo)}
-      >
-        <MaterialIcons name="delete" size={22} color="#fff" />
-      </TouchableOpacity>
     </View>
   );
 
@@ -65,13 +37,6 @@ export default function App() {
           onSubmitEditing={adicionarItem}
           returnKeyType="done"
         />
-        <TouchableOpacity
-          style={[estilos.botaoAdd, !texto.trim() && estilos.botaoDesativado]}
-          onPress={adicionarItem}
-          disabled={!texto.trim()}
-        >
-          <MaterialIcons name="add" size={26} color="#fff" />
-        </TouchableOpacity>
       </View>
 
       <View style={{ flex: 1 }}>
@@ -98,6 +63,17 @@ export default function App() {
           </View>
         )}
       </View>
+
+      <View style={estilos.viewAdicionar}>
+      <TouchableOpacity
+          style={[estilos.botaoAdd, !texto.trim() && estilos.botaoDesativado]}
+          onPress={adicionarItem}
+          disabled={!texto.trim()}
+        >
+          <MaterialIcons name="add" size={26} color="#fff" />
+        </TouchableOpacity>
+      </View>
+
     </View>
   );
 }
@@ -137,7 +113,7 @@ const estilos = StyleSheet.create({
   botaoAdd: {
     width: 50,
     height: 50,
-    borderRadius: 12,
+    borderRadius: 1000,
     backgroundColor: '#16A34A',
     justifyContent: 'center',
     alignItems: 'center',
@@ -145,6 +121,20 @@ const estilos = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowOffset: { width: 0, height: 1 },
     shadowRadius: 3,
+  },
+  viewAdicionar: {
+    width: 50,
+    height: 50,
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    bottom: 30,
+    right: 30,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 1 },
+    shadowRadius: 3,
+    borderRadius: 1000
   },
   botaoDesativado: {
     backgroundColor: '#D1D5DB',
@@ -174,11 +164,6 @@ const estilos = StyleSheet.create({
     fontSize: 15,
     color: '#1F2937',
     fontWeight: '500',
-  },
-  botaoExcluir: {
-    padding: 8,
-    borderRadius: 8,
-    backgroundColor: '#EF4444',
   },
   vazioContainer: {
     flex: 1,
